@@ -1,0 +1,101 @@
+{
+  "name": "PrizeMap_PokemonTCG",
+  "version": "1.0.0",
+  "generated": "2026-05-27T14:22:16+08:00",
+  "project_type": "printable_logbook_product",
+  "platform": "gumroad",
+  "status": "PRE_LAUNCH",
+  "build_status": "BUILD_NEEDS_FIX",
+  "active_goal": "Regenerate 52-page PDF, test with pdf_inspect, launch on Gumroad",
+  "target_ship_date": "2026-06-08",
+  "price": 9,
+  "dimensions": {
+    "D1": {
+      "label": "Specification",
+      "state": "ACTIVE",
+      "score": 7,
+      "current": "LOGBOOK_v1_DRAFT.md is thorough (31k+ chars). Clear page-by-page spec. Spec vs build mismatch documented.",
+      "gap": "build.py produces wrong page counts. No SPEC_CONTRACT.json enforcing page targets. Quick Log = 18×1-entry not 6×3-entry.",
+      "priority": "medium"
+    },
+    "D2": {
+      "label": "Template Quality",
+      "state": "NEEDS_WORK",
+      "score": 5,
+      "current": "18 HTML templates. Gold/navy print CSS design system. Canva covers exist (906×1280 px).",
+      "gap": "standard_log.html has DOCTYPE wrapper breaking WeasyPrint. Cover not letterboxed for A4. No preview pipeline.",
+      "priority": "high"
+    },
+    "D3": {
+      "label": "Build Automation",
+      "state": "BASIC",
+      "score": 4,
+      "current": "Single build.py that assembles Jinja2 + WeasyPrint. No pre-build checks.",
+      "gap": "No template_validator. No pdf_inspect on output. No version tagging. No incremental builds. No watch mode.",
+      "priority": "high"
+    },
+    "D4": {
+      "label": "Version Control",
+      "state": "GOOD",
+      "score": 7,
+      "current": "github.com/donnahs/prize-map-pokemon-tcg repo. BUILD_LOG.md tracks key decisions.",
+      "gap": "No structured release tagging. No changelog. No diff between builds.",
+      "priority": "low"
+    },
+    "D5": {
+      "label": "Validation",
+      "state": "WEAK",
+      "score": 3,
+      "current": "Manual PDF review. pdf_inspect.py now available as first automated check.",
+      "gap": "98-page PDF shipped without anyone checking against 52-page target. No pre-build gate. No spec compliance check.",
+      "priority": "critical"
+    },
+    "D6": {
+      "label": "Context Persistence",
+      "state": "GOOD",
+      "score": 6,
+      "current": "PORTFOLIO.md + project folders + session transcripts. HISPACE context_engine bootstrapped 2026-05-27.",
+      "gap": "Traces not yet writing automatically after every action. STATE.json needs update discipline.",
+      "priority": "medium"
+    },
+    "D7": {
+      "label": "CCUIS / Surface",
+      "state": "ACTIVE",
+      "score": 7,
+      "current": "Telegram DM + session search + transcript compaction. Natural language commands.",
+      "gap": "No structured query interface. Matt cannot ask 'what's stalled?' and get formatted output.",
+      "priority": "medium"
+    },
+    "D8": {
+      "label": "MVAP Alignment",
+      "state": "ALIGNED",
+      "score": 8,
+      "current": "NOVA persona confirmed. 5 modes active. Prime directive (ship by Sunday) stated. Fast Cash / Business balance maintained.",
+      "gap": "Prime directive not yet machine-verified at session end. No self-audit of shipping completion.",
+      "priority": "low"
+    }
+  },
+  "files": {
+    "spec": "LOGBOOK_v1_DRAFT.md",
+    "sales_copy": "SALES_PAGE.md",
+    "launch_checklist": "LAUNCH_CHECKLIST.md",
+    "build_script": "build/scripts/build.py",
+    "css": "build/assets/print.css",
+    "templates_dir": "build/templates/",
+    "covers_dir": "build/assets/covers/",
+    "output_pdf": "build/output/prize-map-v1.pdf",
+    "current_pdf_pages": 98,
+    "target_pdf_pages": 52
+  },
+  "tools": {
+    "pdf_inspect": "build/tools/pdf_inspect.py",
+    "hispace_init": "context_engine/hispace_init.py",
+    "hispace_trace": "context_engine/hispace_trace.py"
+  },
+  "active_context_summary": "HISPACE bootstrapped. State: WARM. Traces: 1. PDF: 98 pages vs 52 target. 6 PDF tools in progress. SpecNodes report written.",
+  "stalled_warnings": [
+    "D5 validation: 98-page PDF shipped without spec check",
+    "D1 spec: Quick Log still renders at 18×1 entries not 6×3",
+    "Launch date June 8 at risk if PDF fix delayed past 2 days"
+  ]
+}

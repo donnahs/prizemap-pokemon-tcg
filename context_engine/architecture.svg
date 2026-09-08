@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" font-family="monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a1428"/>
+      <stop offset="100%" stop-color="#0d1f3c"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-sm">
+      <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+      <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="640" fill="url(#bg)"/>
+  <!-- Grid pattern -->
+  <g stroke="#1a3055" stroke-width="0.5" opacity="0.4">
+    <line x1="0" y1="40" x2="960" y2="40"/><line x1="0" y1="80" x2="960" y2="80"/>
+    <line x1="0" y1="120" x2="960" y2="120"/><line x1="0" y1="160" x2="960" y2="160"/>
+    <line x1="0" y1="200" x2="960" y2="200"/><line x1="0" y1="240" x2="960" y2="240"/>
+    <line x1="0" y1="280" x2="960" y2="280"/><line x1="0" y1="320" x2="960" y2="320"/>
+    <line x1="0" y1="360" x2="960" y2="360"/><line x1="0" y1="400" x2="960" y2="400"/>
+    <line x1="0" y1="440" x2="960" y2="440"/><line x1="0" y1="480" x2="960" y2="480"/>
+    <line x1="0" y1="520" x2="960" y2="520"/><line x1="0" y1="560" x2="960" y2="560"/>
+    <line x1="0" y1="600" x2="960" y2="600"/>
+    <line x1="80" y1="0" x2="80" y2="640"/><line x1="160" y1="0" x2="160" y2="640"/>
+    <line x1="240" y1="0" x2="240" y2="640"/><line x1="320" y1="0" x2="320" y2="640"/>
+    <line x1="400" y1="0" x2="400" y2="640"/><line x1="480" y1="0" x2="480" y2="640"/>
+    <line x1="560" y1="0" x2="560" y2="640"/><line x1="640" y1="0" x2="640" y2="640"/>
+    <line x1="720" y1="0" x2="720" y2="640"/><line x1="800" y1="0" x2="800" y2="640"/>
+    <line x1="880" й1="0" x2="880" y2="640"/>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- HEADER -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <rect x="320" y="18" width="320" height="32" rx="3" fill="#0a1428" stroke="#c9a14a" stroke-width="1.5"/>
+  <text x="480" y="40" text-anchor="middle" fill="#c9a14a" font-size="16" font-weight="bold" letter-spacing="4" filter="url(#glow)">HISPACE ENGINE</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- HISPACE CORE — 4 boxes 2×2 -->
+  <!-- ═══════════════════════════════════════════════ -->
+
+  <!-- Row 1: BOOTSTRAP + STATE -->
+  <!-- BOOTSTRAP.json -->
+  <rect x="40" y="72" width="260" height="130" rx="4" fill="#0d1f3c" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="40" y="72" width="260" height="22" rx="4" fill="#2563eb" opacity="0.3"/>
+  <text x="54" y="87" fill="#60a5fa" font-size="10" font-weight="bold">BOOTSTRAP.json</text>
+  <text x="54" y="104" fill="#93c5fd" font-size="9">HOMEOSTATIC · IDEMPOTENT · REENTRANT</text>
+  <!-- Self-loop arrow -->
+  <path d="M 260 170 Q 310 140 260 110" fill="none" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4 2"/>
+  <polygon points="260,108 255,118 265,118" fill="#3b82f6"/>
+  <text x="312" y="140" fill="#3b82f6" font-size="9">N-times safe</text>
+  <!-- Steps -->
+  <text x="54" y="125" fill="#60a5fa" font-size="9">steps[4]:</text>
+  <text x="54" y="138" fill="#6b7280" font-size="8">  1. LOAD_PROJECT_STATE</text>
+  <text x="54" y="150" fill="#6b7280" font-size="8">  2. SCAN_TRACES</text>
+  <text x="54" y="162" fill="#6b7280" font-size="8">  3. VERIFY_STATE</text>
+  <text x="54" y="174" fill="#6b7280" font-size="8">  4. LOAD_ACTIVE_CONTEXT</text>
+  <text x="54" y="192" fill="#22c55e" font-size="8">✓ same state on run 1..N</text>
+
+  <!-- STATE.json -->
+  <rect x="320" y="72" width="260" height="130" rx="4" fill="#0d1f3c" stroke="#16a34a" stroke-width="1.5"/>
+  <rect x="320" y="72" width="260" height="22" rx="4" fill="#16a34a" opacity="0.3"/>
+  <text x="334" y="87" fill="#4ade80" font-size="10" font-weight="bold">STATE.json</text>
+  <text x="334" y="104" fill="#86efac" font-size="9">HOMEOSTATIC STATUS</text>
+  <!-- Heartbeat line -->
+  <polyline points="334,130 348,130 353,120 358,140 363,115 368,142 373,128 378,135 388,130" fill="none" stroke="#22c55e" stroke-width="1.5" filter="url(#glow-sm)"/>
+  <text x="334" y="147" fill="#86efac" font-size="9">⟨ traces: 1 ⟩ · bootstrap: 1</text>
+  <text x="334" y="162" fill="#6b7280" font-size="9">last_trace: HISPACE_BOOTSTRAP</text>
+  <text x="334" y="175" fill="#6b7280" font-size="9">stalled_threshold: 7 days</text>
+  <text x="334" y="192" fill="#c9a14a" font-size="9" font-weight="bold">STATUS: WARM ✓</text>
+
+  <!-- Row 2: MANIFEST + TRACES -->
+  <!-- MANIFEST.json -->
+  <rect x="600" y="72" width="320" height="130" rx="4" fill="#0d1f3c" stroke="#7c3aed" stroke-width="1.5"/>
+  <rect x="600" y="72" width="320" height="22" rx="4" fill="#7c3aed" opacity="0.3"/>
+  <text x="614" y="87" fill="#a78bfa" font-size="10" font-weight="bold">MANIFEST.json</text>
+  <text x="614" y="105" fill="#c4b5fd" font-size="8">D1 Specification · D2 Template · D3 Build</text>
+  <text x="614" y="118" fill="#7c3aed" font-size="8">D4 Version Ctrl · D5 Validation · D6 Persistence</text>
+  <text x="614" y="131" fill="#7c3aed" font-size="8">D7 CCUIS · D8 MVAP</text>
+  <text x="614" y="148" fill="#6b7280" font-size="8">project : PrizeMap_PokemonTCG</text>
+  <text x="614" y="161" fill="#6b7280" font-size="8">build_status: BUILD_NEEDS_FIX</text>
+  <text x="614" y="174" fill="#6b7280" font-size="8">target_pages: 52 | current: 98</text>
+  <text x="614" y="192" fill="#f87171" font-size="9" font-weight="bold">gaps: 3 critical</text>
+
+  <!-- TRACES/ -->
+  <rect x="40" y="222" width="260" height="130" rx="4" fill="#0d1f3c" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="40" y="222" width="260" height="22" rx="4" fill="#ea580c" opacity="0.3"/>
+  <text x="54" y="237" fill="#fb923c" font-size="10" font-weight="bold">TRACES/</text>
+  <!-- Stacked papers with pheromone dots -->
+  <rect x="80" y="252" width="100" height="88" rx="2" fill="#1e3a5f" stroke="#c9a14a" stroke-width="0.8"/>
+  <rect x="84" y="256" width="100" height="88" rx="2" fill="#162d4a" stroke="#c9a14a" stroke-width="0.8"/>
+  <rect x="88" y="260" width="100" height="88" rx="2" fill="#1a3055" stroke="#c9a14a" stroke-width="0.8"/>
+  <!-- Pheromone dots -->
+  <circle cx="98" cy="280" r="3" fill="#c9a14a" opacity="0.7"/>
+  <circle cx="110" cy="295" r="2.5" fill="#c9a14a" opacity="0.5"/>
+  <circle cx="96" cy="310" r="2" fill="#c9a14a" opacity="0.4"/>
+  <circle cx="112" cy="325" r="3" fill="#c9a14a" opacity="0.6"/>
+  <circle cx="104" cy="340" r="2" fill="#c9a14a" opacity="0.3"/>
+  <text x="198" y="290" fill="#6b7280" font-size="9">latest.trace</text>
+  <text x="198" y="305" fill="#ea580c" font-size="8">⟶ BOOTSTRAP</text>
+  <path d="M 190 285 Q 195 292 195 295" fill="none" stroke="#ea580c" stroke-width="1.5"/>
+  <polygon points="195,296 192,290 198,290" fill="#ea580c"/>
+  <text x="54" y="362" fill="#22c55e" font-size="8">✓ pheromone trail active</text>
+
+  <!-- SPECNODES report -->
+  <rect x="320" y="222" width="260" height="130" rx="4" fill="#0d1f3c" stroke="#c9a14a" stroke-width="1.5"/>
+  <rect x="320" y="222" width="260" height="22" rx="4" fill="#c9a14a" opacity="0.2"/>
+  <text x="334" y="237" fill="#c9a14a" font-size="10" font-weight="bold">SPECNODES_DIMENSIONS.md</text>
+  <text x="334" y="255" fill="#d4a843" font-size="8">8-DIMENSIONAL GAP REPORT</text>
+  <text x="334" y="268" fill="#6b7280" font-size="8">D5 VALIDATION → CRITICAL</text>
+  <text x="334" y="280" fill="#6b7280" font-size="8">D3 BUILD AUTOFill → HIGH</text>
+  <text x="334" y="292" fill="#6b7280" font-size="8">D2 TEMPLATE QUALITY → HIGH</text>
+  <text x="334" y="304" fill="#6b7280" font-size="8">D1 SPECIFICATION → MEDIUM</text>
+  <text x="334" y="316" fill="#6b7280" font-size="8">D6 CONTEXT PERSISTENCE → MEDIUM</text>
+  <text x="334" y="328" fill="#6b7280" font-size="8">D7 CCUIS → MEDIUM</text>
+  <text x="334" y="340" fill="#6b7280" font-size="8">D4 VERSION CTRL → LOW</text>
+  <text x="334" y="352" fill="#6b7280" font-size="8">D8 MVAP ALIGNMENT → LOW</text>
+
+  <!-- STIGMERGIC CHAIN arrow -->
+  <line x1="60" y1="372" x2="60" y2="425" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="68" y="400" fill="#ea580c" font-size="9" transform="rotate(-90,68,400)">STIGMERGIC CHAIN</text>
+  <polygon points="57,424 63,424 60,432" fill="#ea580c"/>
+  <circle cx="60" cy="378" r="3" fill="#c9a14a"/>
+  <circle cx="60" cy="393" r="3" fill="#c9a14a"/>
+  <circle cx="60" cy="408" r="3" fill="#c9a14a"/>
+
+  <!-- GAPS panel -->
+  <rect x="600" y="222" width="320" height="130" rx="4" fill="#0d1f3c" stroke="#f87171" stroke-width="1.5"/>
+  <text x="614" y="237" fill="#f87171" font-size="10" font-weight="bold">STALLED WARNINGS</text>
+  <text x="614" y="257" fill="#6b7280" font-size="8">D5: 98-page PDF shipped without</text>
+  <text x="614" y="269" fill="#6b7280" font-size="8">      spec compliance check</text>
+  <text x="614" y="285" fill="#6b7280" font-size="8">D1: Quick Log = 18×1 (should be 6×3)</text>
+  <text x="614" y="297" fill="#6b7280" font-size="8">D2: DOCTYPE bug in standard_log</text>
+  <text x="614" y="313" fill="#fb923c" font-size="8">⚠ Launch date June 8 at risk</text>
+  <text x="614" y="328" fill="#6b7280" font-size="8">if PDF fix delayed past 2 days</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- PDF BUILD TOOLS — 6 hexagons -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <rect x="40" y="430" width="880" height="85" rx="4" fill="#0a1428" stroke="#c9a14a" stroke-width="1"/>
+  <text x="480" y="447" text-anchor="middle" fill="#c9a14a" font-size="13" font-weight="bold" letter-spacing="3" filter="url(#glow)">PDF BUILD TOOLS</text>
+
+  <!-- Hexagon helper: cx,cy = center, r = radius -->
+  <!-- pdf_inspect — cyan -->
+  <polygon points="130,465 143,473 143,489 130,497 117,489 195,497 182,489 182,473" fill="#0d1f3c" stroke="#22d3ee" stroke-width="1.5" transform="translate(-8,0)"/>
+  <text x="130" y="484" text-anchor="middle" fill="#22d3ee" font-size="9" font-weight="bold">pdf_inspect</text>
+
+  <!-- template_validator — green -->
+  <polygon points="250,465 263,473 263,489 250,497 237,489 195,497 182,489 182,473" fill="#0d1f3c" stroke="#4ade80" stroke-width="1.5" transform="translate(-8,0)"/>
+  <text x="250" y="484" text-anchor="middle" fill="#4ade80" font-size="9" font-weight="bold">template_validator</text>
+
+  <!-- quick_build — yellow -->
+  <polygon points="370,465 383,473 383,489 370,497 357,489 195,497 182,489 182,473" fill="#0d1f3c" stroke="#facc15" stroke-width="1.5" transform="translate(-8,0)"/>
+  <text x="370" y="484" text-anchor="middle" fill="#facc15" font-size="9" font-weight="bold">quick_build</text>
+
+  <!-- spec_checker — orange -->
+  <polygon points="490,465 503,473 503,489 490,497 477,489 195,497 182,489 182,473" fill="#0d1f3c" stroke="#fb923c" stroke-width="1.5" transform="translate(-8,0)"/>
+  <text x="490" y="484" text-anchor="middle" fill="#fb923c" font-size="9" font-weight="bold">spec_checker</text>
+
+  <!-- cover_embed — pink -->
+  <polygon points="610,465 623,473 623,489 610,497 597,489 195,497 182,489 182,473" fill="#0d1f3c" stroke="#f472b6" stroke-width="1.5" transform="translate(-8,0)"/>
+  <text x="610" y="484" text-anchor="middle" fill="#f472b6" font-size="9" font-weight="bold">cover_embed</text>
+
+  <!-- entry_spread — purple -->
+  <polygon points="730,465 743,473 743,489 730,497 717,489 195,497 182,489 182,473" fill="#0d1f3c" stroke="#c084fc" stroke-width="1.5" transform="translate(-8,0)"/>
+  <text x="730" y="484" text-anchor="middle" fill="#c084fc" font-size="9" font-weight="bold">entry_spread</text>
+
+  <!-- Connector line between tools -->
+  <line x1="150" y1="481" x2="188" y2="481" stroke="#c9a14a" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
+  <line x1="270" y1="481" x2="308" y2="481" stroke="#c9a14a" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
+  <line x1="390" y1="481" x2="428" y2="481" stroke="#c9a14a" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
+  <line x1="510" y1="481" x2="548" y2="481" stroke="#c9a14a" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
+  <line x1="630" y1="481" x2="668" y2="481" stroke="#c9a14a" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
+  <line x1="750" y1="481" x2="820" y2="481" stroke="#c9a14a" stroke-width="1" stroke-dasharray="3 2" opacity="0.6"/>
+
+  <!-- IN-PROGRESS indicator per tool -->
+  <text x="130" y="500" text-anchor="middle" fill="#22d3ee" font-size="8">✓ done</text>
+  <text x="250" y="500" text-anchor="middle" fill="#facc15" font-size="8">building…</text>
+  <text x="370" y="500" text-anchor="middle" fill="#6b7280" font-size="8">pending</text>
+  <text x="490" y="500" text-anchor="middle" fill="#6b7280" font-size="8">pending</text>
+  <text x="610" y="500" text-anchor="middle" fill="#6b7280" font-size="8">pending</text>
+  <text x="730" y="500" text-anchor="middle" fill="#6b7280" font-size="8">pending</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- PAGE COUNT TRANSFORMATION -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <line x1="860" y1="455" x2="860" y2="515" stroke="#f87171" stroke-width="2" opacity="0.5"/>
+  <line x1="855" y1="455" x2="865" y2="455" stroke="#f87171" stroke-width="2"/>
+  <line x1="855" y1="515" x2="865" y2="515" stroke="#f87171" stroke-width="2"/>
+  <text x="860" y="535" text-anchor="middle" fill="#f87171" font-size="9" transform="rotate(-90,860,535)">TRANSFORM</text>
+
+  <!-- 98 crossed out -->
+  <text x="878" y="467" fill="#f87171" font-size="18" font-weight="bold" text-decoration="line-through">98</text>
+  <text x="878" y="480" fill="#f87171" font-size="8">pages</text>
+  <!-- big X -->
+  <line x1="870" y1="463" x2="890" y2="490" stroke="#f87171" stroke-width="2"/>
+  <line x1="890" y1="463" x2="870" y2="490" stroke="#f87171" stroke-width="2"/>
+  <!-- arrow -->
+  <line x1="874" y1="495" x2="874" y2="510" stroke="#22c55e" stroke-width="2"/>
+  <polygon points="874,512 871,506 877,506" fill="#22c55e"/>
+  <!-- 52 checkmark -->
+  <text x="900" y="500" fill="#22c55e" font-size="14" font-weight="bold" filter="url(#glow)">✓</text>
+  <text x="915" y="495" fill="#22c55e" font-size="18" font-weight="bold">52</text>
+  <text x="915" y="510" fill="#6b7280" font-size="8">pages</text>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!-- FOOTER -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <text x="480" y="620" text-anchor="middle" fill="#c9a14a" font-size="8" letter-spacing="2">PRIZEMAP_POKEMONTCG · HISPACE-CONTEXTED · 2026-05-27</text>
+  <text x="480" y="635" text-anchor="middle" fill="#4b5563" font-size="7">HERMES · NOVA · AGENTIC INTELLIGENT ENTITY</text>
+</svg>

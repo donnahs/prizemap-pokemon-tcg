@@ -1,0 +1,140 @@
+<div class="page">
+
+  <header class="sheet-header">
+    <div class="sheet-title">IN-GAME <span class="gold">NOTES</span></div>
+    <div class="sheet-meta">
+      LIVE TRACKING SHEET · BRING TO EVENTS<br>
+      <span class="gold">PRIZE MAP v1.0</span>
+    </div>
+  </header>
+
+  <!-- Top-line context -->
+  <div class="field-row">
+    <span class="field-label">EVENT</span>
+    <span class="field-input"></span>
+    <span class="field-label">ROUND</span>
+    <span class="field-inline" style="min-width: 12mm"></span>
+    <span class="field-label">DATE</span>
+    <span class="field-inline" style="min-width: 18mm"></span>
+  </div>
+
+  <div class="field-row">
+    <span class="field-label">MY DECK</span>
+    <span class="field-input"></span>
+    <span class="field-label">THEIR DECK</span>
+    <span class="field-input"></span>
+  </div>
+
+  <div class="field-row" style="margin-top:2mm">
+    <span class="field-label">COIN</span>
+    <span class="sl-cb"><span class="sl-box"></span>WON</span>
+    <span class="sl-cb"><span class="sl-box"></span>LOST</span>
+    <span class="field-label" style="margin-left:3mm">WENT</span>
+    <span class="sl-cb"><span class="sl-box"></span>1ST</span>
+    <span class="sl-cb"><span class="sl-box"></span>2ND</span>
+    <span class="field-label" style="margin-left:3mm">MULLS ME/THEM</span>
+    <span class="field-inline" style="min-width: 14mm"></span>
+  </div>
+
+  <!-- THE HERO: Prize Map zone -->
+  <div class="section">
+    <div class="section-header"><div class="section-title">⭐ MY PRIZE MAP — WHAT I PRIZED</div></div>
+    <div class="prize-grid-full">
+      <div class="prize-slot-full" data-num="1"></div>
+      <div class="prize-slot-full" data-num="2"></div>
+      <div class="prize-slot-full" data-num="3"></div>
+      <div class="prize-slot-full" data-num="4"></div>
+      <div class="prize-slot-full" data-num="5"></div>
+      <div class="prize-slot-full" data-num="6"></div>
+    </div>
+    <div class="field-row" style="margin-top:1.5mm">
+      <span class="field-label">CRITICAL CARD PRIZED?</span>
+      <span class="sl-cb"><span class="sl-box"></span>Y</span><span class="sl-cb"><span class="sl-box"></span>N</span>
+      <span class="field-label" style="margin-left:3mm">WHICH</span>
+      <span class="field-input"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">PLAN CHANGE BECAUSE OF PRIZES?</span>
+      <span class="sl-cb"><span class="sl-box"></span>Y</span><span class="sl-cb"><span class="sl-box"></span>N</span>
+      <span class="field-label" style="margin-left:3mm">HOW</span>
+      <span class="field-input"></span>
+    </div>
+  </div>
+
+  <!-- Opponent prize map (assume / observe) -->
+  <div class="section">
+    <div class="section-header"><div class="section-title">THEIR LIKELY PRIZE ROUTE (assume)</div></div>
+    <div class="field-row" style="margin-top:0.5mm">
+      <span class="field-label small">TURN PRIZE 1</span>
+      <span class="field-inline" style="min-width: 36mm"></span>
+      <span class="field-label small">TURN PRIZE 2</span>
+      <span class="field-inline" style="min-width: 36mm"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label small">TURN PRIZE 3</span>
+      <span class="field-inline" style="min-width: 36mm"></span>
+      <span class="field-label small">TURN PRIZE 4</span>
+      <span class="field-inline" style="min-width: 36mm"></span>
+    </div>
+  </div>
+
+  <!-- Opponent resource tracker -->
+  <div class="section">
+    <div class="section-header"><div class="section-title">OPPONENT RESOURCES LEFT (tick as used)</div></div>
+    <div class="resource-tally">
+      <span class="resource-tally-item"><span class="label">GUSTS</span>
+        <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+      </span>
+      <span class="resource-tally-item"><span class="label">SWITCH</span>
+        <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+      </span>
+      <span class="resource-tally-item"><span class="label">DRAW SUPPORTERS</span>
+        <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+      </span>
+      <span class="resource-tally-item"><span class="label">RECOVERY</span>
+        <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+      </span>
+    </div>
+    <div class="resource-tally">
+      <span class="resource-tally-item"><span class="label">BOSS / COUNTER CATCHER</span>
+        <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+      </span>
+      <span class="resource-tally-item"><span class="label">ACE SPEC</span>
+        <span class="pip"></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Turn-by-turn micro grid -->
+  <div class="section">
+    <div class="section-header"><div class="section-title">TURN BY TURN (mine / theirs)</div></div>
+    <div class="turn-strip">
+      <div class="turn-box" data-turn="1"></div>
+      <div class="turn-box" data-turn="2"></div>
+      <div class="turn-box" data-turn="3"></div>
+      <div class="turn-box" data-turn="4"></div>
+      <div class="turn-box" data-turn="5"></div>
+    </div>
+  </div>
+
+  <!-- Free notes -->
+  <div class="section">
+    <div class="section-header"><div class="section-title">FREE NOTES</div></div>
+    <div class="lined-area lined-area-md"></div>
+  </div>
+
+  <!-- Quick result -->
+  <div class="field-row" style="margin-top:2mm">
+    <span class="field-label">RESULT</span>
+    <span class="sl-cb gold-sl-cb"><span class="sl-box"></span>WIN</span>
+    <span class="sl-cb gold-sl-cb"><span class="sl-box"></span>LOSS</span>
+    <span class="sl-cb gold-sl-cb"><span class="sl-box"></span>TIE</span>
+    <span class="field-label" style="margin-left:3mm">PRIZE TRADE</span>
+    <span class="sl-cb"><span class="sl-box"></span>AHEAD</span>
+    <span class="sl-cb"><span class="sl-box"></span>EVEN</span>
+    <span class="sl-cb"><span class="sl-box"></span>BEHIND</span>
+    <span class="field-label" style="margin-left:3mm">EXACT TURN I LOST CONTROL</span>
+    <span class="field-inline" style="min-width: 14mm"></span>
+  </div>
+
+</div>

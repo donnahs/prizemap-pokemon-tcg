@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Standard Log — Match Record</title>
+  <style>
+    @page { size: A4; margin: 12mm 14mm 14mm 14mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 9.5pt;
+      color: #1a1a1a;
+      background: #ffffff;
+    }
+
+    /* === PAGE === */
+    .page {
+      width: 182mm;
+      min-height: 271mm;
+    }
+    .page:last-child { page-break-after: avoid; }
+
+    /* === HEADER === */
+    .page-header {
+      text-align: center;
+      border-bottom: 2px solid #0a1428;
+      padding-bottom: 3px;
+      margin-bottom: 4px;
+    }
+    .page-header h1 {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #0a1428;
+      letter-spacing: 0.5px;
+    }
+    .page-header .sub {
+      font-size: 7.5pt;
+      color: #0a1428;
+      letter-spacing: 0.5px;
+    }
+
+    /* === TOP ROW === */
+    .top-row {
+      display: flex;
+      gap: 4mm;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+    .top-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5mm;
+    }
+    .top-field .label {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #0a1428;
+    }
+    .top-field .line {
+      border-bottom: 1px solid #555;
+      min-width: 18mm;
+      height: 5mm;
+      display: inline-block;
+    }
+    .top-field.wide .line { min-width: 26mm; }
+
+    .event-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5mm;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+    .event-row .lbl {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #0a1428;
+    }
+
+    /* === TWO-COLUMN === */
+    .two-col {
+      display: flex;
+      gap: 5mm;
+      align-items: flex-start;
+    }
+    .two-col > .col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .col-left  { flex: 1; }
+    .col-right { flex: 1; }
+
+    /* === SECTION === */
+    .section {
+      border: 1px solid #0a1428;
+      padding: 2mm 2.5mm;
+      margin-bottom: 2mm;
+      background: #fafaf7;
+    }
+    .section-title {
+      font-size: 8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #0a1428;
+      border-bottom: 1px solid #0a1428;
+      padding-bottom: 0.8mm;
+      margin-bottom: 1.4mm;
+    }
+
+    /* === FIELDS === */
+    .field-row {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5mm;
+      margin-bottom: 1.4mm;
+      flex-wrap: wrap;
+    }
+    .field-row .label {
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: #333;
+      white-space: nowrap;
+    }
+    .field-row .line {
+      border-bottom: 1px solid #777;
+      flex: 1;
+      min-height: 5mm;
+      display: inline-block;
+      min-width: 18mm;
+    }
+    .field-row .line.wide { min-width: 40mm; }
+    .field-row .line.med { min-width: 18mm; max-width: 26mm; }
+
+    /* === CHECKBOXES — tiny, fixed, square === */
+    .cb, .sl-box {
+      display: inline-block;
+      width: 2.6mm !important;
+      height: 2.6mm !important;
+      border: 1px solid #0a1428;
+      margin-right: 0.5mm;
+      vertical-align: middle;
+      flex: 0 0 2.6mm;
+      line-height: 0;
+    }
+    .cb-label, .sl-cb-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4mm;
+      font-size: 7.4pt;
+      margin-right: 0.8mm;
+      color: #222;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    /* === GROUPS === */
+    .radio-group {
+      display: flex;
+      gap: 2mm;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 1.4mm;
+    }
+    .cb-group {
+      display: flex;
+      gap: 1.4mm;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 0.8mm;
+    }
+    .score-row {
+      display: flex;
+      gap: 1.4mm;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 1mm;
+    }
+    .score-cb {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4mm;
+      font-size: 7.8pt;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .issue-row {
+      display: flex;
+      gap: 1mm;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* === WRITING LINES === */
+    .write-block { margin-top: 1.8mm; }
+    .write-label {
+      font-size: 7.5pt;
+      color: #555;
+      margin-bottom: 0.8mm;
+    }
+    .write-lines {
+      background: repeating-linear-gradient(
+        to bottom, transparent, transparent 6mm, #aaa 6mm, #aaa 6.2mm
+      );
+      min-height: 14mm;
+      width: 100%;
+    }
+    .write-lines.tall { min-height: 22mm; }
+    .write-lines.norm { min-height: 17mm; }
+
+    .sep {
+      border-top: 1px dashed #0a1428;
+      margin: 1.8mm 0;
+    }
+    .prize-label {
+      font-size: 7.5pt;
+      color: #555;
+      margin-bottom: 0.8mm;
+    }
+
+    /* === BOARD STATE — matches .section styling === */
+    .board-box {
+      border: 1px solid #0a1428;
+      background: #fafaf7;
+      padding: 2mm 2.5mm;
+      margin-top: 2mm;
+    }
+    .board-title {
+      font-size: 8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #0a1428;
+      border-bottom: 1px solid #0a1428;
+      padding-bottom: 0.8mm;
+      margin-bottom: 1.4mm;
+    }
+    .board-row {
+      display: flex;
+      gap: 1.2mm;
+      flex-wrap: wrap;
+      margin-bottom: 0.5mm;
+    }
+    .board-row .b-label {
+      font-size: 6.8pt;
+      font-weight: 600;
+      color: #333;
+      min-width: 10mm;
+    }
+    .board-row .b-line {
+      border-bottom: 1px solid #777;
+      min-width: 10mm;
+      max-width: 16mm;
+      height: 4mm;
+      display: inline-block;
+      flex: 1;
+    }
+    .board-row .b-line.wide { min-width: 18mm; max-width: 24mm; flex: 2; }
+
+    /* === FOOTER === */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 3mm;
+      padding-top: 1.5mm;
+      border-top: 1px solid #ccc;
+    }
+    .footer .brand { font-size: 7.5pt; font-weight: 700; color: #0a1428; letter-spacing: 0.5px; }
+    .footer .pg { font-size: 7.5pt; color: #555; }
+
+    /* === MATCHUP + SETUP COMBO SECTION === */
+    .matchup-setup {
+      display: flex;
+      gap: 6mm;
+    }
+    .matchup-setup .ms-left {
+      flex: 1.3;
+    }
+    .matchup-setup .ms-right {
+      flex: 1;
+    }
+
+    /* === REVIEW SECTIONS (Page 2) === */
+    .review-section {
+      border: 1px solid #0a1428;
+      padding: 2.2mm 2.5mm;
+      margin-bottom: 2mm;
+      background: #fafaf7;
+    }
+    .review-section .rev-title {
+      font-size: 8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #0a1428;
+      margin-bottom: 1.8mm;
+    }
+    .rev-write {
+      background: repeating-linear-gradient(
+        to bottom, transparent, transparent 6mm, #aaa 6mm, #aaa 6.2mm
+      );
+      width: 100%;
+    }
+    .rev-write.norm { min-height: 24mm; }
+    .rev-write.tall { min-height: 38mm; }
+    .rev-write.xl { min-height: 46mm; }
+
+    .five-q {
+      border: 1.5px solid #0a1428;
+      padding: 2mm;
+      background: #f0f4ff;
+      margin-top: 1.4mm;
+    }
+    .five-q .fq-title {
+      font-size: 8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #0a1428;
+      margin-bottom: 1.8mm;
+      border-bottom: 1px solid #0a1428;
+      padding-bottom: 0.8mm;
+    }
+    .fq-item {
+      display: flex;
+      gap: 1.2mm;
+      align-items: flex-start;
+      margin-bottom: 1.4mm;
+    }
+    .fq-num {
+      font-size: 8pt;
+      font-weight: 800;
+      color: #0a1428;
+      min-width: 5mm;
+    }
+    .fq-text {
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #0a1428;
+      min-width: 38mm;
+    }
+    .fq-write {
+      flex: 1;
+      background: repeating-linear-gradient(
+        to bottom, transparent, transparent 6mm, #aaa 6mm, #aaa 6.2mm
+      );
+      min-height: 16mm;
+    }
+
+    .match-notes { margin-top: 2mm; }
+    .match-notes .mn-label {
+      font-size: 8pt;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 1mm;
+    }
+    .mn-lines {
+      background: repeating-linear-gradient(
+        to bottom, transparent, transparent 6mm, #aaa 6mm, #aaa 6.2mm
+      );
+      min-height: 22mm;
+    }
+
+    .page-num::after { content: "{{ page_num }}"; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     PAGE 1: MATCH RECORD
+════════════════════════════════════════════ -->
+<div class="page">
+
+  <div class="page-header">
+    <h1>STANDARD LOG — MATCH RECORD</h1>
+    <div class="sub">PRIZE MAP · Competitive TCG</div>
+  </div>
+
+  <div class="top-row">
+    <div class="top-field"><span class="label">Date:</span><span class="line"></span></div>
+    <div class="top-field"><span class="label">Time:</span><span class="line"></span></div>
+    <div class="top-field wide"><span class="label">Game #:</span><span class="line"></span></div>
+    <div class="top-field wide"><span class="label">Round #:</span><span class="line"></span></div>
+    <div class="top-field"><span class="label">Best of:</span><span class="sl-cb-label"><span class="sl-box"></span>1</span><span class="sl-cb-label"><span class="sl-box"></span>3</span></div>
+  </div>
+
+  <div class="event-row">
+    <span class="lbl">Event:</span>
+    <span class="sl-cb-label"><span class="sl-box"></span>Ladder</span>
+    <span class="sl-cb-label"><span class="sl-box"></span>Testing</span>
+    <span class="sl-cb-label"><span class="sl-box"></span>Locals</span>
+    <span class="sl-cb-label"><span class="sl-box"></span>Cup</span>
+    <span class="sl-cb-label"><span class="sl-box"></span>Challenge</span>
+    <span class="sl-cb-label"><span class="sl-box"></span>Region</span>
+    <span class="sl-cb-label"><span class="sl-box"></span>Other</span>
+  </div>
+
+  <!-- MATCHUP + OPENING (full width, 2 sub-columns) -->
+  <div class="section">
+    <div class="matchup-setup">
+      <div class="ms-left">
+        <div class="section-title">1 · MATCHUP</div>
+        <div class="field-row"><span class="label">My deck:</span><span class="line wide"></span></div>
+        <div class="field-row"><span class="label">Their deck:</span><span class="line wide"></span></div>
+        <div class="radio-group">
+          <span class="label" style="font-size:8.5pt">Did I know strategy?</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>Yes</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>No</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>Somewhat</span>
+        </div>
+        <div class="radio-group">
+          <span class="label" style="font-size:8.5pt">Matchup felt:</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>Favoured</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>Even</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>Unfav.</span>
+        </div>
+        <div class="write-block">
+          <div class="write-label">Quick matchup note:</div>
+          <div class="write-lines"></div>
+        </div>
+      </div>
+      <div class="ms-right">
+        <div class="section-title">2 · OPENING / SETUP</div>
+        <div class="cb-group">
+          <span class="label" style="font-size:8.5pt">Coin:</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>Won</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>Lost</span>
+          <span class="label" style="font-size:8.5pt; margin-left:2mm">Chose:</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>1st</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>2nd</span>
+        </div>
+        <div class="cb-group">
+          <span class="label" style="font-size:8.5pt">Mulligans:</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>0</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>1</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>2</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>3+</span>
+        </div>
+        <div class="score-row">
+          <span class="label" style="font-size:8.5pt">Hand score:</span>
+          <span class="score-cb"><span class="cb"></span>1</span>
+          <span class="score-cb"><span class="cb"></span>2</span>
+          <span class="score-cb"><span class="cb"></span>3</span>
+          <span class="score-cb"><span class="cb"></span>4</span>
+          <span class="score-cb"><span class="cb"></span>5</span>
+        </div>
+        <div class="issue-row">
+          <span class="label" style="font-size:8.5pt">Issue:</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>None</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>No basic</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>Setup</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>Bricked</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>Drew out</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIZES + KEY MOMENTS (2 columns) -->
+  <div class="two-col">
+    <div class="col col-left">
+      <div class="section">
+        <div class="section-title">3 · PRIZES</div>
+        <div class="cb-group">
+          <span class="sl-cb-label"><span class="sl-box"></span>Prize checked</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>Critical prized</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>Built map</span>
+        </div>
+        <div class="write-block">
+          <div class="prize-label">What was prized?</div>
+          <div class="write-lines"></div>
+        </div>
+        <div class="write-block" style="margin-top:2mm">
+          <div class="prize-label">How did prizes affect the game?</div>
+          <div class="write-lines"></div>
+        </div>
+      </div>
+    </div>
+    <div class="col col-right">
+      <div class="section">
+        <div class="section-title">4 · KEY MOMENTS</div>
+        <div class="field-row"><span class="label">My 1st attack:</span><span class="line med"></span></div>
+        <div class="field-row"><span class="label">Their 1st attack:</span><span class="line med"></span></div>
+        <div class="field-row"><span class="label">Key turn:</span><span class="line med"></span></div>
+        <div class="cb-group">
+          <span class="label" style="font-size:8.5pt">Swing:</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>Setup</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>Mid</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>End</span>
+          <span class="sl-cb-label"><span class="sl-box"></span>None</span>
+        </div>
+        <div class="write-block">
+          <div class="prize-label">What was the key moment?</div>
+          <div class="write-lines"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOARD STATE (full width) — plenty of room, no clipping -->
+  <div class="board-box">
+    <div class="board-title">★ Board State Snapshot</div>
+    <div class="board-row">
+      <span class="b-label">Active:</span><span class="b-line"></span>
+      <span class="b-label">Bench:</span><span class="b-line wide"></span>
+    </div>
+    <div class="board-row">
+      <span class="b-label">Hand:</span><span class="b-line"></span>
+      <span class="b-label">Deck:</span><span class="b-line"></span>
+      <span class="b-label">Prizes:</span><span class="b-line"></span>
+    </div>
+    <div class="board-row">
+      <span class="b-label">Threat:</span><span class="b-line wide"></span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="brand">PRIZE MAP</span>
+    <span class="pg">{{ page_num }} / {{ page_total }}</span>
+  </div>
+
+</div><!-- /page -->
+
+<!-- ═══════════════════════════════════════════
+     PAGE 2: POST-GAME REVIEW
+════════════════════════════════════════════ -->
+<div class="page" style="page-break-after: always;">
+
+  <div class="page-header">
+    <h1>STANDARD LOG — POST-GAME REVIEW</h1>
+    <div class="sub">PRIZE MAP · Competitive TCG</div>
+  </div>
+
+  <div class="two-col">
+    <div class="col col-left">
+      <div class="review-section">
+        <div class="rev-title">★ Biggest Misplay</div>
+        <div class="write-block">
+          <div class="prize-label">What was my biggest mistake?</div>
+          <div class="rev-write tall"></div>
+        </div>
+      </div>
+      <div class="review-section">
+        <div class="rev-title">★ Why I Won or Lost</div>
+        <div class="write-block">
+          <div class="prize-label">What decided the outcome?</div>
+          <div class="rev-write tall"></div>
+        </div>
+      </div>
+    </div>
+    <div class="col col-right">
+      <div class="review-section">
+        <div class="rev-title">★ What I Did Well</div>
+        <div class="write-block">
+          <div class="prize-label">My strongest play this game:</div>
+          <div class="rev-write norm"></div>
+        </div>
+      </div>
+      <div class="review-section">
+        <div class="rev-title">★ What to Improve</div>
+        <div class="write-block">
+          <div class="prize-label">What needs work next time?</div>
+          <div class="rev-write norm"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="col col-left">
+      <div class="five-q">
+        <div class="fq-title">5 Questions for Next Game</div>
+        <div class="fq-item"><span class="fq-num">1.</span><span class="fq-text">What was I playing against?</span><div class="fq-write"></div></div>
+        <div class="fq-item"><span class="fq-num">2.</span><span class="fq-text">Did I set up properly?</span><div class="fq-write"></div></div>
+        <div class="fq-item"><span class="fq-num">3.</span><span class="fq-text">What was the key turn?</span><div class="fq-write"></div></div>
+        <div class="fq-item"><span class="fq-num">4.</span><span class="fq-text">Why did I win or lose?</span><div class="fq-write"></div></div>
+        <div class="fq-item"><span class="fq-num">5.</span><span class="fq-text">What will I improve?</span><div class="fq-write"></div></div>
+      </div>
+    </div>
+    <div class="col col-right">
+      <div class="match-notes">
+        <div class="mn-label">Match notes:</div>
+        <div class="mn-lines"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="brand">PRIZE MAP</span>
+    <span class="pg">{{ (page_num|int + 1) }} / {{ page_total }}</span>
+  </div>
+
+</div><!-- /page -->
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<style>
+  .page.dense .section { margin: 1.8mm 0; padding: 0.4mm 0; }
+  .page.dense .section-header { margin-bottom: 1mm; }
+  .page.dense .field-row { margin: 1mm 0; }
+  .page.dense .sheet-header { margin-bottom: 2.5mm; padding-bottom: 2mm; }
+  .page.dense { font-size: 9pt; }
+  .page.dense .field-input { height: 3.8mm; }
+  .page.dense .field-inline { height: 3.8mm; min-width: 16mm; }
+  .page.dense .field-label { font-size: 7.8pt; }
+  .page.dense .cb { font-size: 8pt; margin-right: 3mm; }
+  .page.dense .cb::before { width: 2.8mm; height: 2.8mm; margin-right: 1.4mm; }
+  .page.dense .section-title { font-size: 8.5pt; }
+</style>
+<div class="page dense">
+
+  <header class="sheet-header">
+    <div class="sheet-title">DECK CHANGE <span class="gold">LOG</span></div>
+    <div class="sheet-meta">
+      LIST EVOLUTION<br>
+      <span class="gold">PRIZE MAP v1.0</span>
+    </div>
+  </header>
+
+  <div class="field-row">
+    <span class="field-label">DECK</span>
+    <span class="field-input"></span>
+  </div>
+
+  <table style="width:100%; border-collapse:collapse; font-size:8.5pt; margin-top:3mm;">
+    <thead>
+      <tr style="background:var(--gold-tint); color:var(--gold); border-top:1.5px solid var(--gold); border-bottom:1.5px solid var(--gold); text-transform:uppercase; letter-spacing:0.1em;">
+        <th style="padding:2mm; text-align:left; width:14mm;">Date</th>
+        <th style="padding:2mm; text-align:left;">Added (card + qty)</th>
+        <th style="padding:2mm; text-align:left;">Removed (card + qty)</th>
+        <th style="padding:2mm; text-align:left;">Reason for change</th>
+        <th style="padding:2mm; text-align:left; width:42mm;">Verdict after test</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in range(8) %}
+      <tr style="border-bottom:1px solid var(--line); height:16mm;">
+        <td style="padding:1.5mm 2mm; vertical-align:top;"></td>
+        <td style="padding:1.5mm 2mm; vertical-align:top;"></td>
+        <td style="padding:1.5mm 2mm; vertical-align:top;"></td>
+        <td style="padding:1.5mm 2mm; vertical-align:top;"></td>
+        <td style="padding:1.5mm 2mm; vertical-align:top; font-size:7.5pt;">
+          <div><span class="sl-cb"><span class="sl-box"></span>KEEP</span><span class="sl-cb"><span class="sl-box"></span>REVERT</span><span class="sl-cb"><span class="sl-box"></span>MORE TESTS</span></div>
+          <div style="margin-top:0.8mm">
+            <span class="field-label" style="font-size:7pt">GAMES</span>
+            <span class="field-inline" style="min-width:10mm"></span>
+            <span class="field-label" style="font-size:7pt">WIN %</span>
+            <span class="field-inline" style="min-width:10mm"></span>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="section" style="margin-top:5mm">
+    <div class="section-header"><div class="section-title">CHANGE PATTERNS</div></div>
+    <div class="field-row">
+      <span class="field-label">CARD I KEEP ADDING + REMOVING</span><span class="field-input"></span>
+    </div>
+    <p style="font-size:8.5pt; color:var(--ink-soft); margin:0 0 2mm 0;">
+      → Likely a real decision point. Make it. Don't churn.
+    </p>
+    <div class="field-row">
+      <span class="field-label">CHANGE I MADE ON TILT I REGRET</span><span class="field-input"></span>
+    </div>
+    <p style="font-size:8.5pt; color:var(--ink-soft); margin:0 0 2mm 0;">
+      → Note for &ldquo;don't change deck after a tilt loss&rdquo;.
+    </p>
+    <div class="field-row">
+      <span class="field-label">BEST CHANGE THIS PERIOD</span><span class="field-input"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">WORST CHANGE THIS PERIOD</span><span class="field-input"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">CURRENT LIST CONFIDENCE (1-10)</span><span class="field-inline"></span>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://hispace.gellmu.xyz/schema/bootstrap/v1",
+  "project": "PrizeMap_PokemonTCG",
+  "homeostatic": true,
+  "idempotent": true,
+  "bootstrap_version": "1.0.0",
+  "setup_steps": [
+    {
+      "step": 1,
+      "action": "LOAD_PROJECT_STATE",
+      "reads": [
+        "PORTFOLIO.md",
+        "PROJECT.md"
+      ],
+      "produces": "MANIFEST.json"
+    },
+    {
+      "step": 2,
+      "action": "SCAN_TRACES",
+      "reads": [
+        "context_engine/TRACES/*.trace"
+      ],
+      "produces": "STATE.json.last_trace"
+    },
+    {
+      "step": 3,
+      "action": "VERIFY_STATE",
+      "reads": [
+        "STATE.json",
+        "context_engine/TRACES/latest.trace"
+      ],
+      "produces": "STATE.json"
+    },
+    {
+      "step": 4,
+      "action": "LOAD_ACTIVE_CONTEXT",
+      "reads": [
+        "_active/**"
+      ],
+      "produces": "active_context_summary"
+    }
+  ],
+  "invariants": [
+    "STATE.json must always reflect the most recent trace timestamp",
+    "BOOTSTRAP.json must never contain hardcoded absolute paths",
+    "Any tool may be re-run N times and produce identical state"
+  ]
+}

@@ -1,0 +1,48 @@
+<!-- KDP-SAFE FRONT COVER PAGE — generic TCG, no third-party trademarks -->
+<style>
+  .kdp-cover {
+    width: 216mm;
+    height: 279mm;
+    margin: 0;
+    padding: 0;
+    page-break-after: always;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(230,192,104,0.18), transparent 24%),
+      radial-gradient(circle at 80% 78%, rgba(78,177,255,0.12), transparent 26%),
+      linear-gradient(135deg, #050912 0%, #0a1428 58%, #101827 100%);
+    color: #f9fafb;
+    font-family: "Ubuntu", "DejaVu Sans", "Liberation Sans", sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+  .kdp-cover::before {
+    content: "";
+    position: absolute;
+    inset: 12mm;
+    border: 1.6mm solid #c9a14a;
+    opacity: 0.9;
+  }
+  .kdp-cover::after {
+    content: "";
+    position: absolute;
+    inset: 22mm;
+    border: 0.3mm solid rgba(201,161,74,0.38);
+  }
+  .cover-inner { position: absolute; inset: 30mm 22mm; text-align: center; z-index: 2; }
+  .eyebrow { color: #e6c068; letter-spacing: 0.28em; font-size: 13pt; font-weight: 800; text-transform: uppercase; margin-bottom: 14mm; }
+  .title { font-size: 58pt; line-height: 0.92; font-weight: 900; letter-spacing: 0.02em; text-transform: uppercase; margin: 0; }
+  .subtitle { margin: 12mm auto 0; max-width: 150mm; font-size: 18pt; line-height: 1.25; font-weight: 700; color: #e5e7eb; }
+  .rule { width: 66mm; height: 1.2mm; background: #c9a14a; margin: 18mm auto; }
+  .promise { font-size: 14pt; line-height: 1.5; color: #f3f4f6; max-width: 150mm; margin: 0 auto; }
+  .bottom { position: absolute; left: 0; right: 0; bottom: 18mm; text-align: center; color: #e6c068; font-size: 12pt; letter-spacing: 0.16em; font-weight: 800; text-transform: uppercase; }
+</style>
+<div class="kdp-cover">
+  <div class="cover-inner">
+    <div class="eyebrow">Competitive TCG Workbook</div>
+    <h1 class="title">Prize<br>Map</h1>
+    <div class="subtitle">Match Logbook · Misplay Tracker · Deck Testing Journal · Tournament Prep Planner</div>
+    <div class="rule"></div>
+    <div class="promise">Stop guessing why you lost. Track matches, patterns, decisions, variance, deck changes, and matchup notes so every session gives you useful data.</div>
+  </div>
+  <div class="bottom">By Matt Donnelly · ForgeTable</div>
+</div>

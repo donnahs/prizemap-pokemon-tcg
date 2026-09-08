@@ -1,0 +1,45 @@
+<div class="page">
+
+  <header class="sheet-header">
+    <div class="sheet-title">MATCHUP <span class="gold">NOTES</span></div>
+    <div class="sheet-meta">
+      DEEP MATCHUP GUIDES<br>
+      <span class="gold">PRIZE MAP v1.0</span>
+    </div>
+  </header>
+
+  <p style="font-size:9.5pt; margin:0 0 4mm 0; color:var(--ink-soft);">
+    Pick the 3 matchups you face most. Write a play guide for each.
+  </p>
+
+  {% for n in range(1, 4) %}
+  <div class="section" style="border:1px solid var(--line-strong); border-radius:1.5mm; padding:4mm 5mm; margin-bottom:4mm; position:relative;">
+    <div class="section-header" style="margin-bottom:2mm">
+      <div class="section-title">MATCHUP {{ n }}</div>
+    </div>
+    <div class="field-row">
+      <span class="field-label">NAME</span><span class="field-input"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">MY WIN CONDITION</span><span class="field-input"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">THEIR WIN CONDITION</span><span class="field-input"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">CRITICAL TURN</span><span class="field-inline"></span>
+      <span class="field-label">CRITICAL CARD</span><span class="field-input"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">KEY PLAYS</span><span class="field-input"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">PLAYS TO AVOID</span><span class="field-input"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">SIDEBOARD / TECH FOCUS</span><span class="field-input"></span>
+    </div>
+  </div>
+  {% endfor %}
+
+</div>

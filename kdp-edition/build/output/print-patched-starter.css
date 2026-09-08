@@ -1,0 +1,966 @@
+/* ============================================================
+   PRIZE MAP — Interior stylesheet (light/write-on version)
+   ============================================================
+   Cover stays dark navy + gold (matches Matt's covers).
+   Interior is white paper, dark ink, gold accents preserved for
+   section headers + the variance-vs-skill wedge box.
+   Reasoning: users need to write in pen/pencil. Dark backgrounds
+   waste printer ink and make handwriting invisible.
+   ============================================================ */
+
+
+
+/* Print master (6x9in for KDP/Lulu) */
+
+
+/* === Palette ===
+   White paper, dark ink, gold/navy accents (carried over from cover)
+   Gold darkened slightly for print contrast (#8a7236 instead of #c9a14a)
+   Wedge box: very faint gold tint background, gold border — still pops
+*/
+:root {
+  --bg: #ffffff;
+  --ink: #111827;          /* near-black, easier on eyes than pure #000 */
+  --ink-soft: #4b5563;     /* muted label colour */
+  --line: #d1d5db;          /* form-field underline */
+  --line-strong: #9ca3af;  /* section divider */
+  --gold: #8a7236;          /* darkened gold for print contrast */
+  --gold-bright: #b8923f;
+  --gold-tint: #fdf8ed;     /* very faint gold wash */
+  --navy: #1e3a5f;          /* darker version of cover navy, used sparingly */
+  --accent: #1e3a5f;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Ubuntu", "DejaVu Sans", "Liberation Sans", sans-serif;
+  font-size: 10pt;
+  line-height: 1.45;
+}
+
+/* No more dark grid pattern - keep page clean for writing */
+
+.page {
+  position: relative;
+  page-break-after: auto;
+  min-height: 100%;
+  padding: 3mm 0;
+}
+.page:last-child { page-break-after: avoid; }
+
+/* === Sheet header === */
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1.5px solid var(--gold);
+  padding-bottom: 4mm;
+  margin-bottom: 6mm;
+}
+.sheet-title {
+  font-size: 18pt;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.sheet-title .gold { color: var(--gold); }
+.sheet-meta {
+  font-size: 8.5pt;
+  color: var(--ink-soft);
+  text-align: right;
+  line-height: 1.4;
+}
+.sheet-meta .gold { color: var(--gold); }
+
+/* === Section blocks === */
+.section { margin: 5mm 0; padding: 2mm 0; }
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 3mm;
+}
+.section-header::before,
+.section-header::after {
+  content: "";
+  flex: 0 0 6mm;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 3mm;
+}
+.section-header::before { margin-left: 0; }
+.section-header::after { flex: 1 1 auto; margin-right: 0; }
+.section-title {
+  font-size: 9pt;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* === Form fields === */
+.field-row {
+  display: flex;
+  margin: 2mm 0;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.field-row > * + * { margin-left: 4mm; }
+.field-label {
+  font-size: 8.5pt;
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  flex: 0 0 auto;
+}
+.field-input {
+  flex: 1 1 auto;
+  border-bottom: 1px solid var(--line);
+  height: 7mm;
+  min-width: 30mm;
+}
+.field-input-tall { height: 8mm; }
+.field-inline {
+  display: inline-block;
+  min-width: 20mm;
+  border-bottom: 1px solid var(--line);
+  margin: 0 1mm;
+  height: 5.5mm;
+}
+
+/* === Checkboxes ===
+   Visible-on-white: thin dark border, no fill.
+   User ticks with pen. */
+.cb {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 4mm;
+  font-size: 8.5pt;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+.cb::before {
+  content: "";
+  display: inline-block;
+  width: 3.2mm;
+  height: 3.2mm;
+  border: 1.2px solid var(--ink);
+  background: transparent;
+  margin-right: 1.8mm;
+  vertical-align: -0.6mm;
+}
+.cb.gold-cb::before {
+  border-color: var(--gold);
+  border-width: 1.5px;
+}
+
+/* === Explicit checkbox row — WeasyPrint-safe, no ::before === */
+.cb-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4mm 3mm;
+  align-items: center;
+  margin: 2mm 0;
+}
+.cb-label {
+  font-size: 9pt;
+  font-weight: 700;
+  color: var(--ink);
+  margin-right: 1mm;
+  white-space: nowrap;
+}
+/* Checkbox + label pair */
+.sl-cb {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2mm;
+  font-size: 8.5pt;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+/* Label + checkbox pair (no gap — tight grouping) */
+.sl-cb-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 1mm;
+  font-size: 8.5pt;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+.sl-box {
+  display: inline-block;
+  width: 3.2mm;
+  height: 3.2mm;
+  border: 1.2px solid var(--ink);
+  flex-shrink: 0;
+}
+.sl-box.gld,
+.gold-border .sl-box {
+  border-color: var(--gold) !important;
+  border-width: 1.5px !important;
+}
+/* Variance vs Skill — tighter row */
+.vs-row {
+  gap: 3mm 2.5mm;
+}
+
+/* === Quick-Log entry === */
+.quick-entry {
+  border: 1px solid var(--line-strong);
+  border-radius: 1.5mm;
+  padding: 6mm 8mm 6mm 8mm;
+  margin-bottom: 4mm;
+  position: relative;
+  break-inside: avoid;
+  width: 100%;
+}
+.quick-entry::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: -1px;
+  width: 5mm; height: 5mm;
+  border-top: 2px solid var(--gold);
+  border-left: 2px solid var(--gold);
+}
+.quick-entry::after {
+  content: "";
+  position: absolute;
+  bottom: -1px; right: -1px;
+  width: 5mm; height: 5mm;
+  border-bottom: 2px solid var(--gold);
+  border-right: 2px solid var(--gold);
+}
+.quick-num {
+  position: absolute;
+  top: 4mm; right: 6mm;
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 13pt;
+  letter-spacing: 0.05em;
+}
+
+/* === Quick Log — top fields (Date/Time/Game#) — full-width flex === */
+.ql-top-fields {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 3mm;
+}
+.ql-top-field {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+}
+.ql-fi-wide   { min-width: 50mm; flex: 1; }
+.ql-fi-med    { min-width: 30mm; flex: 1; }
+.ql-fi-narrow { min-width: 20mm; flex: 1; }
+
+/* Deck rows — full-width writing lines */
+.ql-deck-row {
+  align-items: stretch;
+  position: relative;
+  padding-left: 2mm;
+  border-left: 2.5px solid var(--gold);
+  margin-bottom: 3mm;
+}
+.ql-deck-row .field-label {
+  font-size: 9.5pt;
+  font-weight: 800;
+  color: var(--gold);
+  padding-top: 1mm;
+  letter-spacing: 0.12em;
+}
+.ql-deck-row .field-input {
+  height: 9mm;
+}
+
+/* Sections with left gold accent */
+.ql-section-loud {
+  border-left: 2.5px solid var(--gold);
+  padding-left: 2mm;
+  margin: 3mm 0;
+}
+
+/* === Quick Log — dedicated writing zones === */
+.ql-takeaway {
+  margin: 6mm 0 2mm 0;
+  padding: 0 2mm;
+}
+.ql-takeaway-label {
+  font-size: 9.5pt;
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 2mm;
+}
+/* Takeaway: a tall border-bottom underline (room for 2-3 sentences) */
+.ql-takeaway-lines {
+  height: 18mm;
+  border-bottom: 1.5px solid var(--line-strong);
+  margin: 0 2mm 4mm 2mm;
+}
+/* Notes: clean horizontal writing lines */
+.ql-notes-lines {
+  height: 50mm;
+  padding: 2mm 2mm 0 2mm;
+  background-image:
+    linear-gradient(to bottom, transparent 5mm, var(--line) 5mm, var(--line) calc(5mm + 1px), transparent calc(5mm + 1px));
+  background-size: 100% 6mm;
+}
+
+/* === Tag pill row === */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 2.5mm;
+  align-items: center;
+}
+.tag-row > * + * { margin-left: 1.5mm; }
+.tag-pill {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  border-radius: 1mm;
+  padding: 0.8mm 2.2mm;
+  font-size: 7.2pt;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+/* === Variance-vs-skill wedge box ===
+   THE hero feature. Faint gold tint background, gold border.
+   Stands out on a white page without dominating it. */
+.wedge-box {
+  border: 1.5px solid var(--gold);
+  background: var(--gold-tint);
+  padding: 3mm 4mm;
+  margin: 3mm 0;
+  border-radius: 1mm;
+}
+.wedge-label {
+  font-size: 8pt;
+  font-weight: 700;
+  color: var(--gold-bright);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 2mm;
+}
+.wedge-label .star { color: var(--gold); margin-right: 1mm; }
+
+/* ============================================================
+   COVER/BACK COVER PAGES — image fills full A4, no headers/footers
+   ============================================================ */
+.cover-image-page,
+.back-cover-page,
+.cover-page,
+.back-cover-page {
+  width: 210mm;
+  height: 297mm;
+  margin: 0;
+  padding: 0;
+  page-break-after: auto;
+  page-break-inside: avoid;
+  overflow: hidden;
+}
+.cover-image-page img,
+.back-cover-page img {
+  width: 210mm;
+  height: 297mm;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.back-cover-img-wrapper {
+  page-break-before: always;
+}
+
+
+  @bottom-right { content: ""; }
+  @left { content: ""; }
+  @right { content: ""; }
+}
+.cover-image-page .sheet-header,
+.back-cover-page .sheet-header,
+.cover-image-page ~ .sheet-header,
+.back-cover-page ~ .sheet-header {
+  display: none;
+}
+
+  @bottom-right { content: ""; }
+  @left { content: ""; }
+  @right { content: ""; }
+}
+.flex-1 { flex: 1; }
+.muted { color: var(--ink-soft); }
+.gold { color: var(--gold); }
+.small { font-size: 8pt; }
+.center { text-align: center; }
+.mt-2 { margin-top: 4mm; }
+hr.gold {
+  border: 0;
+  border-top: 1px solid var(--gold);
+  margin: 4mm 0;
+}
+
+/* ============================================================
+   PRIZE-MAPPING COMPONENTS (new)
+   Used on Standard Log, Deep Review, and dedicated In-Game Notes sheet
+   ============================================================ */
+
+/* Mini prize grid — 6 boxes for the 6 prize cards. Two columns of 3. */
+.prize-grid-mini {
+  display: inline-block;
+  margin: 1mm 0;
+}
+.prize-grid-mini-row {
+  display: flex;
+  margin-bottom: 1mm;
+}
+.prize-grid-mini-row > * + * { margin-left: 1.5mm; }
+.prize-slot {
+  display: inline-block;
+  width: 22mm;
+  height: 8mm;
+  border: 1px solid var(--ink);
+  border-radius: 0.8mm;
+  position: relative;
+  padding: 0.6mm 1.2mm;
+  font-size: 7pt;
+  color: var(--ink-soft);
+}
+.prize-slot::before {
+  content: attr(data-num);
+  position: absolute;
+  top: 0.4mm;
+  left: 1mm;
+  font-size: 6.2pt;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* Larger prize grid for Deep Review + In-Game Notes — taller slots = room to write card names */
+.prize-grid-full {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 2mm 0;
+}
+.prize-grid-full > * { margin: 1mm; }
+.prize-slot-full {
+  width: 52mm;
+  height: 16mm;
+  border: 1.2px solid var(--ink);
+  border-radius: 1mm;
+  position: relative;
+  padding: 2mm 2.5mm;
+  background: #fdfaf3;
+}
+.prize-slot-full::before {
+  content: "PRIZE " attr(data-num);
+  position: absolute;
+  top: 1mm;
+  left: 2mm;
+  font-size: 6.5pt;
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+}
+.prize-slot-full::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  opacity: 0.4;
+}
+
+/* Both grids share a heading style */
+.prize-heading {
+  font-size: 8pt;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1.5mm;
+}
+
+/* "My deck mat" zone — visual representation of what's where
+   Used on the In-Game Notes sheet. */
+.mat-zone {
+  border: 1px dashed var(--line-strong);
+  border-radius: 1.5mm;
+  padding: 3mm 4mm;
+  margin: 2mm 0;
+  background: #fbfaf6;
+  position: relative;
+}
+.mat-zone-label {
+  position: absolute;
+  top: -2.2mm;
+  left: 3mm;
+  background: white;
+  padding: 0 2mm;
+  font-size: 7pt;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.mat-zone-content {
+  min-height: 12mm;
+}
+
+/* Lined free-write area — used liberally on In-Game Notes */
+.lined-area {
+  border-top: 1px solid var(--line);
+  background-image: linear-gradient(to bottom, transparent 4mm, var(--line) 4mm, var(--line) calc(4mm + 1px), transparent calc(4mm + 1px));
+  background-size: 100% 5mm;
+  padding: 0;
+  margin: 2mm 0;
+}
+.lined-area-sm { height: 20mm; }
+.lined-area-md { height: 35mm; }
+.lined-area-lg { height: 55mm; }
+
+/* Turn-by-turn micro grid (T1 / T2 / T3 / T4 boxes inline) */
+.turn-strip {
+  display: flex;
+  margin: 1.5mm 0;
+}
+.turn-strip > * + * { margin-left: 1mm; }
+.turn-box {
+  flex: 1;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.8mm;
+  padding: 1.5mm;
+  position: relative;
+  min-height: 14mm;
+}
+.turn-box::before {
+  content: "T" attr(data-turn);
+  position: absolute;
+  top: 0.6mm;
+  left: 1.5mm;
+  font-size: 6.5pt;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+/* Opponent-resource tally (gusts / switches / supporters left in their deck) */
+.resource-tally {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 1.5mm 0;
+}
+.resource-tally > * { margin: 0.5mm 2mm 0.5mm 0; }
+.resource-tally-item {
+  display: inline-flex;
+  align-items: center;
+  font-size: 7.8pt;
+  color: var(--ink);
+}
+.resource-tally-item .label {
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-right: 1.5mm;
+  letter-spacing: 0.05em;
+}
+.resource-tally-item .pip {
+  display: inline-block;
+  width: 3mm;
+  height: 3mm;
+  border: 1px solid var(--ink);
+  margin-right: 0.8mm;
+  border-radius: 0.4mm;
+}
+
+/* === Quick Log notes block ===
+   Generous ruled writing area — misplays, opp tells, sideboard thoughts.
+   Sized for 1-entry-per-page layout. */
+.notes-block {
+  margin-top: 4mm;
+}
+.notes-label {
+  font-size: 9.5pt;
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1.5mm;
+}
+.notes-label .muted {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--ink-soft);
+}
+.lined-area-notes { height: 55mm; }
+
+/* ============================================================
+   STANDARD LOG — 2-page spread
+   Page 1: Match Record (factual details, compact checkboxes)
+   Page 2: Review & Improvement (analysis, big writing boxes)
+   ============================================================ */
+
+.sl-page { padding: 3mm 0; }
+
+/* Section header — gold bar style */
+.sl-section-header {
+  font-size: 9pt;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1.5px solid var(--gold);
+  padding-bottom: 2mm;
+  margin-bottom: 4mm;
+}
+
+.sl-section-label {
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 4mm 0 2mm 0;
+}
+
+.sl-divider {
+  border-top: 1px solid var(--line);
+  margin: 3mm 0;
+}
+
+/* Field layout */
+.sl-field {
+  flex: 1;
+}
+.sl-field-narrow {
+  flex: 0 0 auto;
+  width: 22%;
+}
+
+/* Writing line (for short answers) */
+.sl-writing-line {
+  height: 6mm;
+  border-bottom: 1px solid var(--line);
+  margin-top: 1mm;
+}
+
+/* Writing box (for long answers) */
+.sl-writing-box {
+  height: 24mm;
+  background-image:
+    linear-gradient(to bottom, transparent 5mm, var(--line) 5mm, var(--line) calc(5mm + 1px), transparent calc(5mm + 1px));
+  background-size: 100% 6mm;
+  background-position: 0 1.5mm;
+  margin-top: 1.5mm;
+}
+.sl-box-tall {
+  height: 28mm;
+}
+
+/* Row layouts */
+.sl-row-4 {
+  display: flex;
+  gap: 3mm;
+  margin-bottom: 3mm;
+}
+.sl-row-3 {
+  display: flex;
+  gap: 3mm;
+  margin-bottom: 3mm;
+}
+.sl-row-3-wide {
+  display: flex;
+  gap: 5mm;
+  margin-bottom: 3mm;
+}
+.sl-row-2 {
+  display: flex;
+  gap: 5mm;
+  margin-bottom: 3mm;
+}
+
+/* Checkbox row */
+.sl-cb-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5mm 4mm;
+  margin-top: 1mm;
+  align-items: center;
+}
+.sl-cb-row .field-label {
+  margin-left: 3mm;
+}
+
+/* Field label */
+.sl-field-label {
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Sub-label */
+.sl-sub-label {
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 1mm;
+}
+
+/* === PAGE 2 — REVIEW & IMPROVEMENT === */
+.sl-review {}
+
+.sl-page2-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3mm;
+}
+
+.sl-entry-num {
+  font-size: 8pt;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.sl-review-block {
+  margin-bottom: 2mm;
+}
+
+.sl-review-label {
+  font-size: 8pt;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2mm;
+}
+
+.sl-review-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+}
+
+.sl-review-row {
+  display: flex;
+  gap: 8mm;
+}
+
+.sl-review-item {
+  flex: 1;
+}
+
+/* Misplay grid — 4 columns */
+.sl-misplay-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5mm 4mm;
+}
+
+/* Emotion row */
+.sl-emotion-row {
+  display: flex;
+  gap: 6mm;
+}
+
+/* Takeaways — more space */
+.sl-takeaways {}
+
+.sl-takeaway-row {
+  margin-bottom: 3mm;
+}
+
+/* ============================================================
+   STANDARD LOG v2 — 2-column spread
+   Left: checkboxes + facts | Right: writing space
+   Page 1: Match Record
+   Page 2: Post-Game Review
+   ============================================================ */
+.sl2-page {}
+.sl2-page .sheet-header {
+  margin-bottom: 3mm;
+}
+
+/* ── Info bar (top of page 1) ── */
+.sl2-info-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2mm 4mm;
+  margin-bottom: 3mm;
+  padding-bottom: 2mm;
+  border-bottom: 1.5px solid var(--gold);
+  align-items: flex-end;
+}
+.sl2-info-chip {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sl2-info-chip-wide { flex: 1 1 auto; min-width: 30mm; }
+.sl2-info-chip-narrow { flex: 0 0 auto; }
+.sl2-info-lbl {
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 1mm;
+}
+.sl2-info-line {
+  display: block;
+  height: 5.5mm;
+  border-bottom: 1px solid var(--line-strong);
+}
+.sl2-cb-group { display: flex; gap: 1.5mm; align-items: center; margin-top: 1mm; }
+.sl2-cb-sm .cb::before { width: 3mm; height: 3mm; }
+
+/* ── 2-column layout ── */
+.sl2-cols {
+  display: flex;
+  gap: 5mm;
+  align-items: flex-start;
+}
+.sl2-col {
+  flex: 1;
+  min-width: 0;
+}
+.sl2-col-right { flex: 1.15; }  /* slightly wider — more room for writing */
+
+/* ── Block / section ── */
+.sl2-block {
+  padding: 0;
+}
+.sl2-block-title {
+  font-size: 8pt;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2.5mm;
+  padding-bottom: 1.5mm;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ── Separator between blocks ── */
+.sl2-sep {
+  border-top: 1px solid var(--line);
+  margin: 3mm 0;
+}
+
+/* ── Field / line ── */
+.sl2-field { min-width: 0; }
+.sl2-label {
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 1.5mm;
+}
+.sl2-line {
+  height: 5.5mm;
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: 2mm;
+}
+.sl2-label-inline {
+  font-size: 7.5pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+  margin: 0 1.5mm 0 3mm;
+}
+
+/* ── Checkbox row (compact inline) ── */
+.sl2-cb-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm 3mm;
+  align-items: center;
+  margin-bottom: 2mm;
+}
+
+/* ── 2-column inner row ── */
+.sl2-row-2 {
+  display: flex;
+  gap: 4mm;
+}
+.sl2-row-2 .sl2-field { flex: 1; }
+
+/* ── 3-column inner row ── */
+.sl2-row-3 {
+  display: flex;
+  gap: 3mm;
+}
+.sl2-row-3 .sl2-field { flex: 1; }
+.sl2-field-chip { flex: 0 0 auto !important; }
+
+/* ── Checkbox grid (misplay type) ── */
+.sl2-cb-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5mm 3mm;
+}
+
+/* ── Writing areas (lined, progressively taller) ── */
+.sl2-write-sm {
+  height: 14mm;
+  background-image:
+    linear-gradient(to bottom, transparent 4.5mm, var(--line) 4.5mm, var(--line) calc(4.5mm+1px), transparent calc(4.5mm+1px));
+  background-size: 100% 5.5mm;
+  background-position: 0 2mm;
+  margin-bottom: 2mm;
+}
+.sl2-write-md {
+  height: 24mm;
+  background-image:
+    linear-gradient(to bottom, transparent 4.5mm, var(--line) 4.5mm, var(--line) calc(4.5mm+1px), transparent calc(4.5mm+1px));
+  background-size: 100% 6mm;
+  background-position: 0 2mm;
+  margin-bottom: 2mm;
+}
+.sl2-write-lg {
+  height: 32mm;
+  background-image:
+    linear-gradient(to bottom, transparent 4.5mm, var(--line) 4.5mm, var(--line) calc(4.5mm+1px), transparent calc(4.5mm+1px));
+  background-size: 100% 6mm;
+  background-position: 0 2mm;
+  margin-bottom: 2mm;
+}
+.sl2-write-tiny {
+  height: 8mm;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2mm;
+}
+
+/* Checkbox size bump for readability */
+.sl2-cb-row .cb,
+.sl2-cb-grid .cb {
+  font-size: 8.5pt;
+}
+.sl2-cb-row .cb::before,
+.sl2-cb-grid .cb::before {
+  width: 3.5mm;
+  height: 3.5mm;
+}

@@ -1,0 +1,80 @@
+{# Matchup Tracker Grid — Standard meta 2026 #}
+{% set rows = [
+  {'name': 'Dragapult', 'variants': ['Hammers','Dusknoir','Straight','Blaziken','Dudunsparce','M.Greninja']},
+  {'name': 'Raging Bolt'},
+  {'name': "Rocket's Mewtwo / Honchkrow"},
+  {'name': 'Mega Starmie ex'},
+  {'name': 'Mega Lopunny'},
+  {'name': 'Festival Lead'},
+  {'name': "N's Zoroark"},
+  {'name': 'Hydrapple Meganium'},
+  {'name': 'Mega Lucario'},
+  {'name': 'Mega Froslass'},
+  {'name': 'Alakazam Dudunsparce'},
+  {'name': 'Other / Rogue: ____________', 'rogue': true},
+  {'name': 'Other / Rogue: ____________', 'rogue': true},
+  {'name': 'Other / Rogue: ____________', 'rogue': true}
+] %}
+<div class="page">
+
+  <header class="sheet-header">
+    <div class="sheet-title">MATCHUP <span class="gold">TRACKER</span></div>
+    <div class="sheet-meta">
+      STANDARD META · MAY 2026<br>
+      <span class="gold">PRIZE MAP v1.0</span>
+    </div>
+  </header>
+
+  <div class="field-row">
+    <span class="field-label">MY DECK</span>
+    <span class="field-input"></span>
+  </div>
+  <div class="field-row">
+    <span class="field-label">PERIOD START</span><span class="field-inline"></span>
+    <span class="field-label">END</span><span class="field-inline"></span>
+    <span class="muted small" style="margin-left:4mm">Each ☐ = 1 game. Fill left-to-right.</span>
+  </div>
+
+  <table style="width:100%; border-collapse:collapse; font-size:8.5pt; margin-top:4mm;">
+    <thead>
+      <tr style="background:var(--gold-tint); color:var(--gold); border-top:1.5px solid var(--gold); border-bottom:1.5px solid var(--gold); text-transform:uppercase; letter-spacing:0.1em;">
+        <th style="padding:2mm 3mm; text-align:left;">Matchup</th>
+        <th style="padding:2mm 2mm; text-align:left; width:42mm;">W</th>
+        <th style="padding:2mm 2mm; text-align:left; width:42mm;">L</th>
+        <th style="padding:2mm 2mm; text-align:left; width:14mm;">T</th>
+        <th style="padding:2mm 2mm; text-align:center; width:14mm;">Win %</th>
+        <th style="padding:2mm 2mm; text-align:center; width:16mm;">Conf 1-10</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr style="border-bottom:1px solid var(--line);">
+        <td style="padding:2mm 3mm; vertical-align:top;">
+          <div style="font-weight:600;">{{ row.name }}</div>
+          {% if row.variants %}
+          <div style="margin-top:1mm; font-size:7.5pt;">
+            {% for v in row.variants %}<span class="sl-cb" style="margin-right:2mm"><span class="sl-box"></span>{{ v }}</span>{% endfor %}
+          </div>
+          {% endif %}
+        </td>
+        <td style="padding:2mm; vertical-align:top; white-space:nowrap;">
+          {% for n in range(8) %}<span class="sl-cb" style="margin-right:0.5mm"><span class="sl-box"></span>&nbsp;</span>{% endfor %}
+        </td>
+        <td style="padding:2mm; vertical-align:top; white-space:nowrap;">
+          {% for n in range(8) %}<span class="sl-cb" style="margin-right:0.5mm"><span class="sl-box"></span>&nbsp;</span>{% endfor %}
+        </td>
+        <td style="padding:2mm; vertical-align:top; white-space:nowrap;">
+          <span class="sl-cb" style="margin-right:0.5mm"><span class="sl-box"></span>&nbsp;</span><span class="sl-cb" style="margin-right:0.5mm"><span class="sl-box"></span>&nbsp;</span>
+        </td>
+        <td style="padding:2mm; vertical-align:top; text-align:center;">
+          <span class="field-inline" style="min-width:12mm; display:inline-block;"></span>
+        </td>
+        <td style="padding:2mm; vertical-align:top; text-align:center;">
+          <span class="field-inline" style="min-width:12mm; display:inline-block;"></span>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+</div>

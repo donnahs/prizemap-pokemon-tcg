@@ -1,0 +1,170 @@
+{# Quick Log — compact 3-up page layout, start_num #}
+{% set epp = entries_per_page | default(3) %}
+{% set sn = start_num | default(1) %}
+<style>
+  .quick-log-page { padding: 3mm 0; }
+  .quick-log-page .sheet-header { padding-bottom: 2mm; margin-bottom: 3mm; }
+  .quick-log-page .sheet-title { font-size: 15pt; }
+  .quick-log-page .sheet-meta { font-size: 7.5pt; line-height: 1.2; }
+
+  .quick-log-page .quick-entry {
+    padding: 3mm 4mm 2.5mm 4mm;
+    margin-bottom: 2.2mm;
+    min-height: 84mm;
+    font-size: 7.2pt;
+    line-height: 1.12;
+  }
+  .quick-log-page .quick-num { top: 2.5mm; right: 4mm; font-size: 10pt; }
+  .quick-log-page .quick-entry::before,
+  .quick-log-page .quick-entry::after { width: 3.5mm; height: 3.5mm; }
+
+  .quick-log-page .field-label { font-size: 6.2pt; letter-spacing: 0.08em; }
+  .quick-log-page .field-row { margin: 0.7mm 0; }
+  .quick-log-page .field-inline { height: 2.8mm; min-width: 10mm; }
+  .quick-log-page .field-input { height: 3.2mm; }
+
+  .quick-log-page .ql-top-fields { margin-bottom: 1.1mm; gap: 2mm; }
+  .quick-log-page .ql-top-field { gap: 0.3mm; }
+  .quick-log-page .ql-fi-wide { min-width: 26mm; }
+  .quick-log-page .ql-fi-med { min-width: 18mm; }
+  .quick-log-page .ql-fi-narrow { min-width: 13mm; }
+
+  .quick-log-page .ql-deck-row { margin-bottom: 1mm; padding-left: 1.4mm; border-left-width: 1.5px; }
+  .quick-log-page .ql-deck-row .field-label { font-size: 6.4pt; padding-top: 0.4mm; }
+  .quick-log-page .ql-deck-row .field-input { height: 3.8mm; }
+
+  .quick-log-page .ql-section-loud { margin: 1mm 0; padding-left: 1.4mm; border-left-width: 1.5px; }
+  .quick-log-page .cb-row { gap: 1.6mm 1.3mm !important; margin: 0.4mm 0; }
+  .quick-log-page .cb-label { font-size: 6.2pt; min-width: 12mm; }
+  .quick-log-page .sl-cb { font-size: 6.4pt; gap: 0.8mm; }
+  .quick-log-page .sl-box { width: 2.4mm; height: 2.4mm; }
+
+  .quick-log-page .wedge-box { padding: 1mm 1.5mm; margin: 1.1mm 0; }
+  .quick-log-page .wedge-label { font-size: 6.6pt; margin-bottom: 0.8mm; }
+  .quick-log-page .vs-row { gap: 1.5mm 1.2mm; }
+
+  .quick-log-page .ql-takeaway { margin: 1.2mm 0 0.8mm 0; padding: 0 1mm; }
+  .quick-log-page .ql-takeaway-label { font-size: 6.4pt; margin-bottom: 0.6mm; letter-spacing: 0.08em; }
+  .quick-log-page .ql-takeaway-lines { height: 5mm; margin: 0 1mm 1mm 1mm; }
+
+  .quick-log-page .tag-row { margin-top: 0.8mm; gap: 0.8mm 0.8mm; }
+  .quick-log-page .tag-row > * + * { margin-left: 0; }
+  .quick-log-page .tag-pill { font-size: 5.6pt; padding: 0.45mm 1.2mm; letter-spacing: 0.05em; }
+
+  .quick-log-page .notes-block { margin-top: 0.8mm; }
+  .quick-log-page .notes-label { font-size: 6.2pt; }
+  .quick-log-page .ql-notes-lines { height: 9mm; padding: 0.6mm 1mm 0 1mm; background-size: 100% 3.3mm; }
+</style>
+<div class="page quick-log-page">
+
+  <header class="sheet-header">
+    <div class="sheet-title">QUICK <span class="gold">LOG</span></div>
+    <div class="sheet-meta">
+      30 SEC PER GAME · LADDER TIER<br>
+      <span class="gold">PRIZE MAP v1.0</span>
+    </div>
+  </header>
+
+  {% for i in range(epp) %}
+  <div class="quick-entry">
+    <div class="quick-num">{{ '%02d' % (sn + i) }}</div>
+
+    {# ─── Field rows — full-width stretch layout ─────────── #}
+    <div class="ql-top-fields">
+      <div class="ql-top-field">
+        <span class="field-label">DATE</span>
+        <span class="field-inline ql-fi-wide"></span>
+      </div>
+      <div class="ql-top-field">
+        <span class="field-label">TIME</span>
+        <span class="field-inline ql-fi-med"></span>
+      </div>
+      <div class="ql-top-field">
+        <span class="field-label">GAME #</span>
+        <span class="field-inline ql-fi-narrow"></span>
+      </div>
+    </div>
+
+    <div class="field-row ql-deck-row">
+      <span class="field-label">MY DECK</span>
+      <span class="field-input"></span>
+    </div>
+    <div class="field-row ql-deck-row">
+      <span class="field-label">THEIR DECK</span>
+      <span class="field-input"></span>
+    </div>
+
+    {# ─── Coin / Went / Result — grouped with gold-left hierarchy ─── #}
+    <div class="ql-section-loud">
+      <div class="cb-row" style="gap:3mm 2mm;">
+        <span class="cb-label">COIN</span>
+        <span class="sl-cb"><span class="sl-box"></span>WON</span>
+        <span class="sl-cb"><span class="sl-box"></span>LOST</span>
+      </div>
+      <div class="cb-row" style="gap:3mm 2mm;">
+        <span class="cb-label">WENT</span>
+        <span class="sl-cb"><span class="sl-box"></span>1ST</span>
+        <span class="sl-cb"><span class="sl-box"></span>2ND</span>
+      </div>
+    </div>
+
+    {# ─── Result + close + tilt — gold-left emphasis ─── #}
+    <div class="ql-section-loud">
+      <div class="cb-row" style="gap:3mm 2mm;">
+        <span class="cb-label">RESULT</span>
+        <span class="sl-cb"><span class="sl-box gld"></span>WIN</span>
+        <span class="sl-cb"><span class="sl-box gld"></span>LOSS</span>
+        <span class="sl-cb"><span class="sl-box"></span>TIE</span>
+      </div>
+      <div class="cb-row" style="gap:3mm 2mm;">
+        <span class="cb-label">CLOSE?</span>
+        <span class="sl-cb"><span class="sl-box"></span>Y</span>
+        <span class="sl-cb"><span class="sl-box"></span>N</span>
+      </div>
+      <div class="cb-row" style="gap:3mm 2mm;">
+        <span class="cb-label">TILT?</span>
+        <span class="sl-cb"><span class="sl-box"></span>Y</span>
+        <span class="sl-cb"><span class="sl-box"></span>N</span>
+      </div>
+    </div>
+
+    {# ─── Variance vs Skill wedge ──────────────────────── #}
+    <div class="wedge-box">
+      <div class="wedge-label">&#9733; Variance vs Skill — was the loss&#8230;</div>
+      <div class="cb-row vs-row">
+        <span class="sl-cb"><span class="sl-box"></span>VARIANCE</span>
+        <span class="sl-cb"><span class="sl-box"></span>MY PLAY</span>
+        <span class="sl-cb"><span class="sl-box"></span>BAD MATCHUP</span>
+        <span class="sl-cb"><span class="sl-box"></span>LIST ISSUE</span>
+      </div>
+    </div>
+
+    {# ─── Takeaway ────────────────────────────────────── #}
+    <div class="ql-takeaway">
+      <div class="ql-takeaway-label">&#9998; ONE-LINE TAKEAWAY</div>
+      <div class="ql-takeaway-lines"></div>
+    </div>
+
+    {# ─── Tag row ─────────────────────────────────────── #}
+    <div class="tag-row">
+      <span class="muted small" style="margin-right:2mm">TAG:</span>
+      <span class="tag-pill">SETUP</span>
+      <span class="tag-pill">SEQUENCING</span>
+      <span class="tag-pill">PRIZES</span>
+      <span class="tag-pill">ENERGY</span>
+      <span class="tag-pill">RESOURCES</span>
+      <span class="tag-pill">EMOTIONAL</span>
+      <span class="tag-pill">TIME</span>
+      <span class="tag-pill">OTHER</span>
+    </div>
+
+    {# ─── Notes ───────────────────────────────────────── #}
+    <div class="notes-block">
+      <div class="notes-label">NOTES <span class="muted small">&#8212; misplays &#183; opp tells &#183; sideboard thoughts</span></div>
+      <div class="ql-notes-lines"></div>
+    </div>
+
+  </div>
+  {% endfor %}
+
+</div>

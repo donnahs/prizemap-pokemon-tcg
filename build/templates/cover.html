@@ -1,0 +1,28 @@
+<!-- COVER PAGE — Matt's Canva front cover image -->
+<style>
+  .cover-img-wrapper {
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 0;
+    page-break-after: always;
+  }
+  .cover-img-wrapper img {
+    width: 210mm;
+    height: 297mm;
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+  @page :first {
+    margin: 0;
+    padding: 0;
+    @bottom-left { content: ""; }
+    @bottom-right { content: ""; }
+    @left { content: ""; }
+    @right { content: ""; }
+  }
+</style>
+<div class="cover-img-wrapper">
+  <img src="assets/covers/front.png" alt="Prize Map — Front Cover">
+</div>

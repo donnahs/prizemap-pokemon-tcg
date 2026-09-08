@@ -1,0 +1,71 @@
+<div class="page">
+
+  <header class="sheet-header">
+    <div class="sheet-title">MISPLAY <span class="gold">JOURNAL</span></div>
+    <div class="sheet-meta">
+      PATTERN HUNTING<br>
+      <span class="gold">PRIZE MAP v1.0</span>
+    </div>
+  </header>
+
+  <div class="section">
+    <div class="section-header"><div class="section-title">CATEGORIES KEY</div></div>
+    <div style="font-size:8.5pt; line-height:1.55; columns:3; column-gap:6mm; color:var(--ink);">
+      <div><span class="gold"><strong>SEQ</strong></span> &nbsp;Sequencing</div>
+      <div><span class="gold"><strong>BCH</strong></span> &nbsp;Benching</div>
+      <div><span class="gold"><strong>PRZ</strong></span> &nbsp;Prize checking</div>
+      <div><span class="gold"><strong>ENG</strong></span> &nbsp;Energy attach</div>
+      <div><span class="gold"><strong>ATK</strong></span> &nbsp;Attacking</div>
+      <div><span class="gold"><strong>RTR</strong></span> &nbsp;Retreating</div>
+      <div><span class="gold"><strong>RES</strong></span> &nbsp;Resources</div>
+      <div><span class="gold"><strong>MUP</strong></span> &nbsp;Matchup know</div>
+      <div><span class="gold"><strong>EMO</strong></span> &nbsp;Emotional</div>
+      <div><span class="gold"><strong>FST</strong></span> &nbsp;Too fast</div>
+      <div><span class="gold"><strong>SAF</strong></span> &nbsp;Too safe</div>
+      <div><span class="gold"><strong>GRD</strong></span> &nbsp;Too greedy</div>
+    </div>
+  </div>
+
+  <table style="width:100%; border-collapse:collapse; font-size:8.5pt; margin-top:3mm;">
+    <thead>
+      <tr style="background:var(--gold-tint); color:var(--gold); border-top:1.5px solid var(--gold); border-bottom:1.5px solid var(--gold); text-transform:uppercase; letter-spacing:0.1em;">
+        <th style="padding:2mm; text-align:left; width:14mm;">Date</th>
+        <th style="padding:2mm; text-align:left; width:11mm;">Cat</th>
+        <th style="padding:2mm; text-align:left; width:24mm;">Matchup</th>
+        <th style="padding:2mm; text-align:left;">What I did / what to do</th>
+        <th style="padding:2mm; text-align:left; width:34mm;">Fix / lesson</th>
+        <th style="padding:2mm; text-align:left; width:22mm;">Recurrence</th>
+        <th style="padding:2mm; text-align:center; width:10mm;">Fixed?</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in range(12) %}
+      <tr style="border-bottom:1px solid var(--line); height:11mm;">
+        <td style="padding:1.5mm 2mm;"></td>
+        <td style="padding:1.5mm 2mm;"></td>
+        <td style="padding:1.5mm 2mm;"></td>
+        <td style="padding:1.5mm 2mm;"></td>
+        <td style="padding:1.5mm 2mm;"></td>
+        <td style="padding:1.5mm 2mm; font-size:7.5pt; white-space:nowrap;">
+          <span class="sl-cb" style="margin-right:1mm;"><span class="sl-box"></span>1</span><span class="sl-cb" style="margin-right:1mm;"><span class="sl-box"></span>2</span><span class="sl-cb"><span class="sl-box"></span>3+</span>
+        </td>
+        <td style="padding:1.5mm 2mm; text-align:center;"><span class="sl-cb" style="margin-right:0;"><span class="sl-box"></span>&nbsp;</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="section" style="margin-top:5mm">
+    <div class="section-header"><div class="section-title">PATTERN SCAN</div></div>
+    <div class="field-row">
+      <span class="field-label">TOP RECURRING CATEGORY</span><span class="field-input"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">COMMON THEME</span><span class="field-input"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">DRILL TO ADDRESS</span><span class="field-input"></span>
+    </div>
+  </div>
+
+</div>

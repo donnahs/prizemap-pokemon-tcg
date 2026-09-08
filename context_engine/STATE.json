@@ -1,0 +1,55 @@
+{
+  "$schema": "https://hispace.gellmu.xyz/schema/state/v1",
+  "project": "PrizeMap_PokemonTCG",
+  "state_version": "1.0.0",
+  "generated": "2026-05-27T14:22:16+08:00",
+  "homeostatic": {
+    "status": "WARM",
+    "last_trace_id": "HISPACE_BOOTSTRAP",
+    "trace_count": 1,
+    "bootstrap_count": 1,
+    "stalled_threshold_days": 7
+  },
+  "dimensions": {
+    "D1": {
+      "state": "UNKNOWN",
+      "score": 0
+    },
+    "D2": {
+      "state": "UNKNOWN",
+      "score": 0
+    },
+    "D3": {
+      "state": "UNKNOWN",
+      "score": 0
+    },
+    "D4": {
+      "state": "UNKNOWN",
+      "score": 0
+    },
+    "D5": {
+      "state": "UNKNOWN",
+      "score": 0
+    },
+    "D6": {
+      "state": "UNKNOWN",
+      "score": 0
+    },
+    "D7": {
+      "state": "UNKNOWN",
+      "score": 0
+    },
+    "D8": {
+      "state": "UNKNOWN",
+      "score": 0
+    }
+  },
+  "tasks": {
+    "in_progress": [],
+    "stalled": [],
+    "parked": [],
+    "done": []
+  },
+  "stalled_warnings": [],
+  "last_session_summary": "HISPACE context_engine bootstrapped. 8-dimension STATE.json filled. SpecNodes report written. Tier 1 HISPACE tools done."
+}

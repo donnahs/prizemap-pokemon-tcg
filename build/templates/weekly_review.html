@@ -1,0 +1,170 @@
+<style>
+  .page.dense .section { margin: 1.8mm 0; padding: 0.4mm 0; }
+  .page.dense .section-header { margin-bottom: 1mm; }
+  .page.dense .field-row { margin: 1mm 0; }
+  .page.dense .sheet-header { margin-bottom: 2.5mm; padding-bottom: 2mm; }
+  .page.dense .wedge-box { padding: 1.8mm 2.8mm; margin: 1.6mm 0; }
+  .page.dense { font-size: 9pt; }
+  .page.dense .field-input { height: 3.8mm; }
+  .page.dense .field-inline { height: 3.8mm; min-width: 16mm; }
+  .page.dense .field-label { font-size: 7.8pt; }
+  .page.dense .cb { font-size: 8pt; margin-right: 3mm; }
+  .page.dense .cb::before { width: 2.8mm; height: 2.8mm; margin-right: 1.4mm; }
+  .page.dense .section-title { font-size: 8.5pt; }
+</style>
+<div class="page dense">
+
+  <header class="sheet-header">
+    <div class="sheet-title">WEEKLY <span class="gold">REVIEW</span></div>
+    <div class="sheet-meta">
+      WEEK ENDING ____ / ____ / ________<br>
+      <span class="gold">PRIZE MAP v1.0</span>
+    </div>
+  </header>
+
+  <div class="section">
+    <div class="section-header"><div class="section-title">VOLUME</div></div>
+    <div class="field-row">
+      <span class="field-label">GAMES</span><span class="field-inline"></span>
+      <span class="field-label">LADDER</span><span class="field-inline"></span>
+      <span class="field-label">LOCALS</span><span class="field-inline"></span>
+      <span class="field-label">CUP</span><span class="field-inline"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">QUICK LOGS</span><span class="field-inline"></span>
+      <span class="field-label">STANDARD</span><span class="field-inline"></span>
+      <span class="field-label">DEEP REVIEWS</span><span class="field-inline"></span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-title">RECORD</div></div>
+    <div class="field-row">
+      <span class="field-label">W</span><span class="field-inline"></span>
+      <span class="field-label">L</span><span class="field-inline"></span>
+      <span class="field-label">T</span><span class="field-inline"></span>
+      <span class="field-label" style="margin-left:6mm">WIN %</span><span class="field-inline"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">LADDER %</span><span class="field-inline"></span>
+      <span class="field-label">LOCALS %</span><span class="field-inline"></span>
+      <span class="field-label">CUP %</span><span class="field-inline"></span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-title">TOP MATCHUPS</div></div>
+    <div class="field-row">
+      <span class="field-label" style="flex: 0 0 6mm">1.</span><span class="field-input"></span>
+      <span class="field-label">W</span><span class="field-inline"></span>
+      <span class="field-label">L</span><span class="field-inline"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label" style="flex: 0 0 6mm">2.</span><span class="field-input"></span>
+      <span class="field-label">W</span><span class="field-inline"></span>
+      <span class="field-label">L</span><span class="field-inline"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label" style="flex: 0 0 6mm">3.</span><span class="field-input"></span>
+      <span class="field-label">W</span><span class="field-inline"></span>
+      <span class="field-label">L</span><span class="field-inline"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">BEST (CONFIDENCE ↑)</span><span class="field-input"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">WORST (CONFIDENCE ↓)</span><span class="field-input"></span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-title">MISPLAY PATTERN SCAN</div></div>
+    <div class="field-row">
+      <span class="field-label" style="flex: 0 0 6mm">1.</span><span class="field-input"></span>
+      <span class="field-label">COUNT</span><span class="field-inline"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label" style="flex: 0 0 6mm">2.</span><span class="field-input"></span>
+      <span class="field-label">COUNT</span><span class="field-inline"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label" style="flex: 0 0 6mm">3.</span><span class="field-input"></span>
+      <span class="field-label">COUNT</span><span class="field-inline"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">RECURRING (3+)</span><span class="field-input"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">DRILLED?</span>
+      <span class="sl-cb"><span class="sl-box"></span>Y</span><span class="sl-cb"><span class="sl-box"></span>N</span><span class="sl-cb"><span class="sl-box"></span>STARTED</span>
+    </div>
+  </div>
+
+  <div class="wedge-box">
+    <div class="wedge-label">⭐ Variance vs Skill — tally for the week</div>
+    <div class="field-row" style="margin-top:1mm">
+      <span class="field-label">VARIANCE LOSSES</span><span class="field-inline"></span>
+      <span class="field-label">MY PLAY</span><span class="field-inline"></span>
+      <span class="field-label">MATCHUP</span><span class="field-inline"></span>
+      <span class="field-label">LIST</span><span class="field-inline"></span>
+    </div>
+    <div class="field-row" style="margin-top:1mm">
+      <span class="field-label">Honest gut-check: am I blaming variance too often?</span>
+      <span class="sl-cb"><span class="sl-box"></span>Y</span><span class="sl-cb"><span class="sl-box"></span>N</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-title">EMOTIONAL TRENDS</div></div>
+    <div class="field-row">
+      <span class="field-label">TILT EVENTS</span><span class="field-inline"></span>
+      <span class="field-label">EMOTION-AFFECTED GAMES</span><span class="field-inline"></span>
+    </div>
+    <div class="field-row">
+      <span class="field-label">MENTAL STATE TREND</span>
+      <span class="sl-cb"><span class="sl-box"></span>BETTER</span><span class="sl-cb"><span class="sl-box"></span>SAME</span><span class="sl-cb"><span class="sl-box"></span>WORSE</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-title">ONE PATTERN I NOTICED</div></div>
+    <div class="field-input"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-title">ONE THING TO DRILL NEXT WEEK</div></div>
+    <div class="field-input"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-title">DECK DECISION</div></div>
+    <div class="field-row">
+      <span class="field-label">STICKING?</span>
+      <span class="sl-cb"><span class="sl-box"></span>Y</span><span class="sl-cb"><span class="sl-box"></span>N</span><span class="sl-cb"><span class="sl-box"></span>TWEAKING</span>
+      <span class="field-label" style="margin-left:4mm">CHANGE</span><span class="field-input"></span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-title">CONFIDENCE TREND</div></div>
+    <div class="field-row">
+      <span class="field-label">DECK (1-10)</span><span class="field-inline"></span>
+      <span class="field-label">MY PLAY (1-10)</span><span class="field-inline"></span>
+      <span class="field-label" style="margin-left:5mm">DIR</span>
+      <span class="sl-cb"><span class="sl-box"></span>UP</span>
+      <span class="sl-cb" style="margin-left:4mm"><span class="sl-box"></span>FLAT</span>
+      <span class="sl-cb" style="margin-left:4mm"><span class="sl-box"></span>DOWN</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-title">WIN — ONE THING I DID WELL</div></div>
+    <div class="field-input"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-title">NEXT WEEK INTENTION</div></div>
+    <div class="field-input"></div>
+  </div>
+
+</div>
